@@ -1,14 +1,22 @@
 public class LibroDigital extends Libro {
 
-    private String tamaño;
+    private Double tamaño;
     private String disponibilidad;
 
-    public LibroDigital() {
+    public LibroDigital(String t, String a, double p, int e, double tam) {
     }
 
-    public LibroDigital(String autor, int numEjemplares, String precio, String titulo, String disponibilidad, String tamaño) {
-        super(autor, numEjemplares, precio, titulo);
+    public LibroDigital(String titulo, String autor, String precio, Integer numEjemplares, String codigo, Double tamaño, String disponibilidad) {
+        super(titulo, autor, precio, numEjemplares, codigo);
+        this.tamaño = tamaño;
         this.disponibilidad = disponibilidad;
+    }
+
+    public Double getTamaño() {
+        return tamaño;
+    }
+
+    public void setTamaño(Double tamaño) {
         this.tamaño = tamaño;
     }
 
@@ -20,25 +28,22 @@ public class LibroDigital extends Libro {
         this.disponibilidad = disponibilidad;
     }
 
-    public String getTamaño() {
-        return tamaño;
-    }
-
-    public void setTamaño(String tamaño) {
-        this.tamaño = tamaño;
-    }
-
     @Override
     public String toString() {
-        return super.toString() + "LibroDigital{" +
-                "disponibilidad='" + disponibilidad + '\'' +
-                ", tamaño='" + tamaño + '\'' +
+        return "LibroDigital{" +
+                "tamaño=" + tamaño +
+                ", disponibilidad='" + disponibilidad + '\'' +
+                ", titulo='" + titulo + '\'' +
+                ", autor='" + autor + '\'' +
+                ", precio='" + precio + '\'' +
+                ", numEjemplares=" + numEjemplares +
+                ", codigo='" + codigo + '\'' +
                 '}';
     }
 
     @Override
     public String mostrarlibro() {
-        return "Titulo: " + titulo + "Autor: " + autor + "Precio: " + precio + "Numero de Ejemplares" + numEjemplares + "Tamaño: " + tamaño + "Disponibilidad: " + disponibilidad;
+        return "LIBRO DIGITAL" + "Titulo: " + titulo + "Autor: " + autor + "Precio: " + precio + "Numero de Ejemplares" + numEjemplares + "codigo" + codigo + "Tamaño: " + tamaño + "Disponibilidad: " + disponibilidad;
     }
 
     public int prestar(int cant) {

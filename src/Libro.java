@@ -4,14 +4,24 @@ public class Libro {
     protected String autor;
     protected String precio;
     protected Integer numEjemplares;
+    protected String codigo;
 
     public Libro() {
     }
 
-    public Libro(String autor, Integer numEjemplares, String precio, String titulo) {
+    public Libro(String titulo, String autor, String precio, Integer numEjemplares, String codigo) {
+        this.titulo = titulo;
         this.autor = autor;
-        this.numEjemplares = numEjemplares;
         this.precio = precio;
+        this.numEjemplares = numEjemplares;
+        this.codigo = codigo;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
         this.titulo = titulo;
     }
 
@@ -23,14 +33,6 @@ public class Libro {
         this.autor = autor;
     }
 
-    public Integer getNumEjemplares() {
-        return numEjemplares;
-    }
-
-    public void setNumEjemplares(Integer numEjemplares) {
-        this.numEjemplares = numEjemplares;
-    }
-
     public String getPrecio() {
         return precio;
     }
@@ -39,25 +41,40 @@ public class Libro {
         this.precio = precio;
     }
 
-    public String getTitulo() {
-        return titulo;
+    public Integer getNumEjemplares() {
+        return numEjemplares;
     }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
+    public void setNumEjemplares(Integer numEjemplares) {
+        this.numEjemplares = numEjemplares;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
 
     @Override
     public String toString() {
         return "Libro{" +
-                "autor='" + autor + '\'' +
-                ", titulo='" + titulo + '\'' +
+                "titulo='" + titulo + '\'' +
+                ", autor='" + autor + '\'' +
                 ", precio='" + precio + '\'' +
-                ", numEjemplares='" + numEjemplares + '\'' +
+                ", numEjemplares=" + numEjemplares +
+                ", codigo='" + codigo + '\'' +
                 '}';
     }
+
+
+
     public String mostrarlibro() {
-        return "Titulo: " + titulo + "Autor: " + autor + "Precio: " + precio + "Numero de Ejemplares" + numEjemplares;
+        return "Titulo: " + titulo + "Autor: " + autor + "Precio: " + precio + "Numero de Ejemplares" + numEjemplares + "Codigo: " + codigo;
+    }
+
+    public void mostrarLibro() {
     }
 }
 

@@ -2,12 +2,11 @@ public class LibroImpreso extends Libro{
 
     private String peso;
 
-
-    public LibroImpreso() {
+    public LibroImpreso(String t, String a, double p, int e, double peso) {
     }
 
-    public LibroImpreso(String autor, String numEjemplares, String precio, String titulo, String peso) {
-        super(autor, numEjemplares, precio, titulo);
+    public LibroImpreso(String titulo, String autor, String precio, Integer numEjemplares, String codigo, String peso) {
+        super(titulo, autor, precio, numEjemplares, codigo);
         this.peso = peso;
     }
 
@@ -21,20 +20,18 @@ public class LibroImpreso extends Libro{
 
     @Override
     public String toString() {
-        return super.toString() + "LibroImpreso{" +
+        return "LibroImpreso{" +
                 "peso='" + peso + '\'' +
+                ", titulo='" + titulo + '\'' +
+                ", autor='" + autor + '\'' +
+                ", precio='" + precio + '\'' +
+                ", numEjemplares=" + numEjemplares +
+                ", codigo='" + codigo + '\'' +
                 '}';
     }
+
     @Override
     public String mostrarlibro() {
-        return "Titulo: " + titulo + "Autor: " + autor + "Precio: " + precio + "Numero de Ejemplares" + numEjemplares + "Peso: " + peso;
-    }
-
-    public String prestar() {
-        return "Disponibilidad " + disponi;
-    }
-
-    public String devolver() {
-        return "";
+        return "Titulo: " + titulo + "Autor: " + autor + "Precio: " + precio + "Numero de Ejemplares" + numEjemplares + "codigo" +  codigo + "Peso: " + peso;
     }
 }
